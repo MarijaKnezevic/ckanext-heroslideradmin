@@ -12,7 +12,6 @@ Supported CKAN versions: **2.9, 2.10, 2.11 and 2.12** (Python 3.6+).
 - CSRF token on the admin form, which CKAN 2.10+ requires for POST forms
   (not added on CKAN 2.9, which has no CSRF protection).
 - Test suite (pytest) for the actions, permissions, admin page and home page.
-- GitHub Actions workflow that runs the tests on CKAN 2.9, 2.10, 2.11 and 2.12.
 
 ### Changed
 - The `hero_slider` table is created on start-up when the database is reachable.
