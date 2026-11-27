@@ -1,24 +1,19 @@
-# -*- coding: utf-8 -*-
-
-from __future__ import print_function
+# encoding: utf-8
 import click
-from ckanext.heroslideradmin.db import init as db_setup
+
+from ckanext.heroslideradmin.db import create_table
 
 
 @click.group()
 def heroslideradmin():
-    '''heroslideradmin commands
-    '''
-    pass
+    """heroslideradmin commands"""
 
 
 @heroslideradmin.command()
 def initdb():
-    '''
-        heroslideradmin initdb
-    '''
-    db_setup()
-    print('DB tables created')
+    """Create the hero_slider database table."""
+    create_table()
+    click.secho('DB tables created', fg='green')
 
 
 def get_commands():

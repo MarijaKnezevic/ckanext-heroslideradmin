@@ -7,7 +7,7 @@
     {% block page_heading %}{{  _('Manage Hero Slider') }}{% endblock %}
   </h1>
   {% block form %}
-    {% snippet 'admin/hero_slider_form.html', hero=hero, data=data, errors=errors %}
+    {% snippet 'admin/hero_slider_form.html', data=data, errors=errors, error_summary=error_summary, form_action=form_action %}
   {% endblock %}
 
 {% endblock %}

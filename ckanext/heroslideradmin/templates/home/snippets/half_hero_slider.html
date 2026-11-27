@@ -2,9 +2,8 @@
 {% set intro = g.site_intro_text %}
 {% set hero_images_list = h.hero_get_hero_images() %}
 
-{% set type = 'asset' if h.ckan_version().split('.')[1] | int >= 9 else 'resource' %}
-{% snippet 'snippets/hero_' ~ type ~ '.html', name='heroslideradmin/hero-css' %}
-{% snippet 'snippets/hero_' ~ type ~ '.html', name='heroslideradmin/hero-js' %}
+{% asset 'heroslideradmin/hero-css' %}
+{% asset 'heroslideradmin/hero-js' %}
 
 <div class="cd-header cd-half-width">
   <div class="tint"></div>

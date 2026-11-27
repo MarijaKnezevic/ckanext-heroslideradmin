@@ -1,5 +1,5 @@
 hero-js:
-  filter: rjsmin
+  filters: rjsmin
   output: heroslideradmin/%(version)s_hero.js
   extra:
     preload:

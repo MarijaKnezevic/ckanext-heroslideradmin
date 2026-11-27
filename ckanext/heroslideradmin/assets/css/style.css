@@ -111,7 +111,7 @@ Main Components
   margin-right: 5%;
   width: 44px;
   height: 100%;
-  background: url("../assets/cd-icon-menu.svg") no-repeat center center;
+  background: url("/assets/cd-icon-menu.svg") no-repeat center center;
 }
 .cd-primary-nav ul {
   position: absolute;
@@ -254,19 +254,19 @@ Single slide style
   background-repeat: no-repeat;
 }
 .cd-hero-slider li:first-of-type {
-  background-image: url("../assets/background_BixbyCreekBridge.jpg");
+  background-image: url("/assets/background_BixbyCreekBridge.jpg");
 }
 .cd-hero-slider li:nth-of-type(2) {
-  background-image: url("../assets/background_LakeTahoe.jpg");
+  background-image: url("/assets/background_LakeTahoe.jpg");
 }
 .cd-hero-slider li:nth-of-type(3) {
-  background-image: url("../assets/background_Delta.jpg");
+  background-image: url("/assets/background_Delta.jpg");
 }
 .cd-hero-slider li:nth-of-type(4) {
-  background-image: url("../assets/background_MuirWoods.jpg");
+  background-image: url("/assets/background_MuirWoods.jpg");
 }
 .cd-hero-slider li:nth-of-type(5) {
-  background-image: url("../assets/background_SardineLake.jpg");
+  background-image: url("/assets/background_SardineLake.jpg");
 }
 .cd-hero-slider .cd-full-width,
 .cd-hero-slider .cd-half-width {

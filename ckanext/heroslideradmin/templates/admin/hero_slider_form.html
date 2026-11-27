@@ -1,6 +1,6 @@
 {% import 'macros/form.html' as form %}
 
-{% set action = c.form_action or '' %}
+{% set action = form_action or h.url_for('heroslideradmin_blueprint.hero_slider_admin') %}
 {% set data = data or {} %}
 {% set errors = errors or {} %}
 
@@ -20,6 +20,7 @@
 {% set is_url_5 = data.image_url_5 and data.image_url_5.startswith('http') %}
 
 <form method="post" action="{{ action }}" data-module="basic-form" enctype="multipart/form-data">
+  {{ h.hero_csrf_input() }}
   {% block error_summary %}
     {{ form.errors(error_summary) }}
   {% endblock %}

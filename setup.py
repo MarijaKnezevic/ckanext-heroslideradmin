@@ -15,7 +15,8 @@ setup(
     # Versions should comply with PEP440.  For a discussion on single-sourcing
     # the version across setup.py and the project code, see
     # http://packaging.python.org/en/latest/tutorial.html#version
-    version='0.0.1',
+    version='1.0.0',
+    python_requires='>=3.6',
 
     description='''A hero slider for the homepage with SysAdmin configuration''',
     long_description=long_description,
@@ -43,7 +44,14 @@ setup(
 
         # Specify the Python versions you support here. In particular, ensure
         # that you indicate whether you support Python 2, Python 3 or both.
-        'Programming Language :: Python :: 2.7',
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.6',
+        'Programming Language :: Python :: 3.7',
+        'Programming Language :: Python :: 3.8',
+        'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
     ],
 
 
@@ -81,9 +89,6 @@ setup(
     entry_points='''
         [ckan.plugins]
         heroslideradmin=ckanext.heroslideradmin.plugin:HeroSliderAdminPlugin
-
-        [paste.paster_command]
-        heroslideradmin = ckanext.heroslideradmin.commands.paster:HeroSliderAdmin
 
         [babel.extractors]
         ckan = ckan.lib.extract:extract_ckan

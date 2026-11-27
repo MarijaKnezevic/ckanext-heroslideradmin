@@ -6,36 +6,34 @@ import ckan.plugins.toolkit as toolkit
 
 import ckanext.heroslideradmin.actions as actions
 import ckanext.heroslideradmin.auth as auth
+import ckanext.heroslideradmin.commands.cli as cli
 import ckanext.heroslideradmin.db as db
 import ckanext.heroslideradmin.helpers as helpers
-
-if toolkit.check_ckan_version(min_version='2.9.0'):
-    from ckanext.heroslideradmin.plugin.flask_plugin import MixinPlugin
-else:
-    from ckanext.heroslideradmin.plugin.pylons_plugin import MixinPlugin
+import ckanext.heroslideradmin.views as views
 
 
 log = logging.getLogger(__name__)
 
 
-class HeroSliderAdminPlugin(MixinPlugin, plugins.SingletonPlugin):
+class HeroSliderAdminPlugin(plugins.SingletonPlugin):
     plugins.implements(plugins.IConfigurer)
     plugins.implements(plugins.IConfigurable)
     plugins.implements(plugins.ITemplateHelpers)
-    plugins.implements(plugins.IAuthFunctions, inherit=True)
+    plugins.implements(plugins.IAuthFunctions)
     plugins.implements(plugins.IActions)
+    plugins.implements(plugins.IBlueprint)
+    plugins.implements(plugins.IClick)
 
     # IConfigurer
     def update_config(self, config):
         toolkit.add_template_directory(config, '../templates')
         toolkit.add_public_directory(config, '../public')
         toolkit.add_resource('../assets', 'heroslideradmin')
-        if toolkit.check_ckan_version(min_version='2.4', max_version='2.9.0'):
-            toolkit.add_ckan_admin_tab(config, 'hero_slider_admin', 'Hero Slider Config')
-        elif toolkit.check_ckan_version(min_version='2.9.0'):
-            toolkit.add_ckan_admin_tab(config, 'heroslideradmin_blueprint.hero_slider_admin',
-                'Hero Slider Config'
-            )
+        toolkit.add_ckan_admin_tab(
+            config,
+            'heroslideradmin_blueprint.hero_slider_admin',
+            'Hero Slider Config',
+        )
 
     # IConfigurable
     def configure(self, config):
@@ -48,19 +46,27 @@ class HeroSliderAdminPlugin(MixinPlugin, plugins.SingletonPlugin):
             'hero_get_hero_images': helpers.get_hero_images,
             'hero_get_hero_text': helpers.get_hero_text,
             'hero_get_max_image_size': helpers.get_max_image_size,
+            'hero_csrf_input': helpers.csrf_input,
         }
 
     # IAuthFunctions
     def get_auth_functions(self):
         return {
             'hero_slider_update': auth.hero_slider_update,
-            'hero_slider_list': actions.hero_slider_list,
+            'hero_slider_list': auth.hero_slider_list,
         }
 
     # IActions
     def get_actions(self):
-        action_functions = {
+        return {
             'hero_slider_update': actions.hero_slider_update,
             'hero_slider_list': actions.hero_slider_list,
         }
-        return action_functions
+
+    # IBlueprint
+    def get_blueprint(self):
+        return views.get_blueprints()
+
+    # IClick
+    def get_commands(self):
+        return cli.get_commands()
