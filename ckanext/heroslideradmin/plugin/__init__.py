@@ -14,6 +14,21 @@ import ckanext.heroslideradmin.views as views
 
 log = logging.getLogger(__name__)
 
+# Allowed hero image uploads. CKAN 2.12 rejects every upload for an object
+# type without these options; the values match CKAN's defaults for user and
+# group images. They can be overridden in ckan.ini.
+UPLOAD_DEFAULTS = {
+    'ckan.upload.hero.types': ['image'],
+    'ckan.upload.hero.mimetypes': ['image/png', 'image/gif', 'image/jpeg'],
+}
+
+
+def _set_upload_defaults(config):
+    for key, default in UPLOAD_DEFAULTS.items():
+        value = config.get(key)
+        # Undeclared options arrive as strings; CKAN's type check expects lists
+        config[key] = toolkit.aslist(value) if value else list(default)
+
 
 class HeroSliderAdminPlugin(plugins.SingletonPlugin):
     plugins.implements(plugins.IConfigurer)
@@ -29,6 +44,7 @@ class HeroSliderAdminPlugin(plugins.SingletonPlugin):
         toolkit.add_template_directory(config, '../templates')
         toolkit.add_public_directory(config, '../public')
         toolkit.add_resource('../assets', 'heroslideradmin')
+        _set_upload_defaults(config)
         # add_ckan_admin_tab was removed in CKAN 2.11; there the tab is added
         # in templates/admin/base.html instead.
         if hasattr(toolkit, 'add_ckan_admin_tab'):
@@ -50,6 +66,7 @@ class HeroSliderAdminPlugin(plugins.SingletonPlugin):
             'hero_get_hero_text': helpers.get_hero_text,
             'hero_get_max_image_size': helpers.get_max_image_size,
             'hero_csrf_input': helpers.csrf_input,
+            'hero_uploads_enabled': helpers.uploads_enabled,
         }
 
     # IAuthFunctions

@@ -48,5 +48,18 @@ def csrf_input():
     return ckan_csrf_input() if ckan_csrf_input else ''
 
 
+def uploads_enabled():
+    """Whether hero images can be uploaded (not only linked).
+
+    Same rule as CKAN's legacy h.uploads_enabled() without object_type, which
+    logs a deprecation warning on CKAN 2.12: a local storage path is set, or
+    an IUploader plugin (e.g. cloud storage) is installed.
+    """
+    import ckan.plugins as plugins
+    if toolkit.config.get('ckan.storage_path'):
+        return True
+    return any(True for _ in plugins.PluginImplementations(plugins.IUploader))
+
+
 def get_max_image_size():
     return int(toolkit.config.get('ckan.max_image_size', 2))

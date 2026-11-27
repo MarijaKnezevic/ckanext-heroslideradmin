@@ -34,6 +34,21 @@ def _current_user_name():
     return getattr(tk.g, 'user', None) or ''  # CKAN 2.9
 
 
+def _get_hero_uploader(old_filename):
+    """Uploader for hero images, on CKAN 2.9 to 2.12.
+
+    CKAN 2.12 looks up ``ckan.files.default_storages.hero``, which is not
+    declared for custom upload types, and raises KeyError instead of falling
+    back. In that case use the local-disk uploader that CKAN 2.9-2.11 use,
+    which stores files in <ckan.storage_path>/storage/uploads/hero/ and is
+    served at /uploads/hero/<file>.
+    """
+    try:
+        return uploader.get_uploader('hero', old_filename)
+    except KeyError:
+        return uploader.Upload('hero', old_filename)
+
+
 def hero_slider_admin():
     context = {
         'model': model,
@@ -51,16 +66,21 @@ def hero_slider_admin():
         form_data.update(_get_flat_dict(tk.request.files))
 
         # Upload images to filestore
-        for i in range(1, NUM_SLIDES + 1):
-            field_url = 'image_url_{}'.format(i)
-            image_upload = 'image_upload_{}'.format(i)
-            clear_upload = 'clear_upload_{}'.format(i)
+        try:
+            for i in range(1, NUM_SLIDES + 1):
+                field_url = 'image_url_{}'.format(i)
+                image_upload = 'image_upload_{}'.format(i)
+                clear_upload = 'clear_upload_{}'.format(i)
 
-            upload = uploader.get_uploader('hero', form_data.get(field_url))
-            upload.update_data_dict(
-                form_data, field_url, image_upload, clear_upload
-            )
-            upload.upload(uploader.get_max_image_size())
+                upload = _get_hero_uploader(form_data.get(field_url))
+                upload.update_data_dict(
+                    form_data, field_url, image_upload, clear_upload
+                )
+                upload.upload(uploader.get_max_image_size())
+        except tk.ValidationError as e:
+            # e.g. unsupported file type or file too large
+            h.flash_error(e.error_summary)
+            return tk.redirect_to(ADMIN_ROUTE)
 
         # Save metadata to DB
         try:

@@ -28,6 +28,13 @@ Supported CKAN versions: **2.9, 2.10, 2.11 and 2.12** (Python 3.6+).
 - The README covers installation and setup on the supported versions only.
 
 ### Fixed
+- Uploading a hero image failed with HTTP 500 on CKAN 2.12 (`KeyError:
+  'ckan.files.default_storages.hero'`). Hero images now use the local storage
+  (`<ckan.storage_path>/storage/uploads/hero/`) when no CKAN 2.12 file storage is
+  configured for them, and PNG, GIF and JPEG uploads are allowed by default
+  (`ckan.upload.hero.types` / `ckan.upload.hero.mimetypes` in `ckan.ini` to
+  change this). An unsupported file type now shows an error message instead
+  of HTTP 500, and the `h.uploads_enabled` deprecation warning is gone.
 - CKAN 2.11+ did not start with the plugin enabled, because
   `toolkit.add_ckan_admin_tab` was removed there. On 2.11+ the
   "Hero Slider Config" tab is now added in `templates/admin/base.html`.
