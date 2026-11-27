@@ -10,6 +10,14 @@ def dataset_count():
     return result.get('count') or 0
 
 
+# Shown until a sysadmin sets at least one image in Hero Slider Config.
+# The files are in public/assets/ of this extension.
+DEFAULT_HERO_IMAGES = [
+    {'image_1': '/assets/background_BixbyCreekBridge.jpg'},
+    {'image_2': '/assets/background_SardineLake.jpg'},
+]
+
+
 def get_hero_images():
     image_list = []
     result = toolkit.get_action('hero_slider_list')({}, {})
@@ -20,11 +28,9 @@ def get_hero_images():
                     result.get('image_display_url_{}'.format(i))
             })
 
-    if not image_list:
-        image_list = [
-            {'image_1': '/assets/background_BixbyCreekBridge.jpg'},
-            {'image_2': '/assets/background_SardineLake.jpg'},
-        ]
+    # Also when the slider was saved without any image (e.g. all removed)
+    if not any(value for item in image_list for value in item.values()):
+        image_list = [dict(item) for item in DEFAULT_HERO_IMAGES]
 
     return image_list
 

@@ -14,6 +14,9 @@ Supported CKAN versions: **2.9, 2.10, 2.11 and 2.12** (Python 3.6+).
 - Test suite (pytest) for the actions, permissions, admin page and home page.
 
 ### Changed
+- The homepage shows two default images (`background_BixbyCreekBridge.jpg` and
+  `background_SardineLake.jpg` from `public/assets/`) whenever no slide has an
+  image, not only before the slider is first saved.
 - The `hero_slider` table is created on start-up when the database is reachable.
   If it is not, CKAN logs a warning and keeps running; create the table with
   `ckan -c ckan.ini heroslideradmin initdb`.
