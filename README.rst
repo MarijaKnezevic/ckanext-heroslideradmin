@@ -45,4 +45,4 @@ Hero Slider Snippet
 
 To add the hero slider to the homepage, add the following block to the appropriate homepage template (eg: layout3.html)::
 
-    {% snippet 'home/snippets/hero_slider.html' %}
+    {% snippet 'home/snippets/hero_slider.html', search_facets=search_facets %}

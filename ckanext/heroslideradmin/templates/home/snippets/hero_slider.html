@@ -19,7 +19,7 @@
             </div>
           </div>
           {% block search %}
-            {% snippet 'home/snippets/search.html' %}
+            {% snippet 'home/snippets/search.html', search_facets=(search_facets if search_facets is defined else {}) %}
           {% endblock %}
         </div>
       </div>

@@ -29,11 +29,14 @@ class HeroSliderAdminPlugin(plugins.SingletonPlugin):
         toolkit.add_template_directory(config, '../templates')
         toolkit.add_public_directory(config, '../public')
         toolkit.add_resource('../assets', 'heroslideradmin')
-        toolkit.add_ckan_admin_tab(
-            config,
-            'heroslideradmin_blueprint.hero_slider_admin',
-            'Hero Slider Config',
-        )
+        # add_ckan_admin_tab was removed in CKAN 2.11; there the tab is added
+        # in templates/admin/base.html instead.
+        if hasattr(toolkit, 'add_ckan_admin_tab'):
+            toolkit.add_ckan_admin_tab(
+                config,
+                'heroslideradmin_blueprint.hero_slider_admin',
+                'Hero Slider Config',
+            )
 
     # IConfigurable
     def configure(self, config):

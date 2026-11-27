@@ -29,6 +29,12 @@ Supported CKAN versions: **2.9, 2.10, 2.11 and 2.12** (Python 3.6+).
 - The README covers installation and setup on the supported versions only.
 
 ### Fixed
+- CKAN 2.11+ did not start with the plugin enabled, because
+  `toolkit.add_ckan_admin_tab` was removed there. On 2.11+ the
+  "Hero Slider Config" tab is now added in `templates/admin/base.html`.
+- The homepage returned HTTP 500 when the hero slider was shown, because
+  CKAN's search box snippet did not get `search_facets`. Pass it through with
+  `{% snippet 'home/snippets/hero_slider.html', search_facets=search_facets %}`.
 - The `hero_slider_list` auth check was registered as the action itself.
 - A failed save on the admin page crashed because `abort` was not defined.
 - The JavaScript bundle was not minified: `webassets.yml` used `filter:` instead
